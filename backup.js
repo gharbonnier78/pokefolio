@@ -4,6 +4,7 @@
   document.querySelector('#backup-export').addEventListener('click',()=>{
     try{
       const backup={format:'pokefolio-backup-1',watchlist,watchData,
+        collection:window.pokeCollection?.export()||[],
         alerts:JSON.parse(localStorage.getItem(alertKey)||'[]')};
       const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
       const link=document.createElement('a');
@@ -38,6 +39,7 @@
       localStorage.setItem(watchKey,JSON.stringify(list));
       localStorage.setItem(watchDataKey,JSON.stringify(merged));
       localStorage.setItem(alertKey,JSON.stringify(alerts));
+      window.pokeCollection?.import(data.collection);
       location.reload();
     }catch{status.textContent='Fichier illisible ou stockage indisponible. Vérifie la sauvegarde.'}
     finally{input.value=''}

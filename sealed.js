@@ -7,7 +7,7 @@
   try { alerts = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch {}
   if (!Array.isArray(alerts)) alerts = [];
   let selected = null, limit = 24;
-  const usd = n => new Intl.NumberFormat('fr-FR', {style:'currency', currency:'USD'}).format(n);
+  const usd = n => window.pokeMoneyUSD ? window.pokeMoneyUSD(n) : new Intl.NumberFormat('fr-FR', {style:'currency', currency:'USD'}).format(n);
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(alerts)); } catch {} };
   const price = p => typeof p?.price === 'number' && p.price > 0 ? p.price : null;
@@ -29,6 +29,12 @@
     const path = points.map(([x,y],i) => (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join(' ');
     return '<svg viewBox="0 0 300 125" role="img" aria-label="Évolution des prix enregistrés"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="'+points.at(-1)[0]+'" cy="'+points.at(-1)[1]+'" r="4" fill="currentColor"/></svg>';
   }
+  const fxNote=document.createElement('p');
+  fxNote.className='sealed-source';
+  const updateFxNote=()=>{fxNote.textContent=window.pokeFxNote||'Conversion indisponible.'};
+  document.querySelector('.sealed-source').after(fxNote);
+  updateFxNote();
+  window.addEventListener('poke-fx-updated',()=>{updateFxNote();render();if(selected)choose(selected)});
   function choose(p) {
     selected = p;
     $('sealed-title').textContent = p.name;
@@ -70,7 +76,16 @@
       if (hit) text.className = 'sealed-hit';
       const remove = document.createElement('button'); remove.type='button'; remove.textContent='Supprimer';
       remove.addEventListener('click',()=>{alerts=alerts.filter(x=>x!==a);save();renderAlerts()});
-      row.append(text,remove);container.append(row);
+      row.append(text,remove);
+      if(hit && p){
+        const draft=document.createElement('a');
+        const subject='Pokéfolio : seuil de prix atteint';
+        const body=p.name+'\nPrix marché : '+usd(p.price)+'\nRelevé : '+catalog.updated+'\nVérifie le prix et les frais sur la boutique.\n'+(p.url||'');
+        draft.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+        draft.textContent='Préparer un e-mail';
+        row.append(draft);
+      }
+      container.append(row);
       if (hit && a.notify && 'Notification' in window && Notification.permission==='granted' && !a.wasHit) {
         try { new Notification('Pokéfolio', {body: text.textContent}); } catch {}
       }

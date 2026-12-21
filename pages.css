@@ -38,3 +38,18 @@ body[data-page="watchlist"] main > .backup-panel {
   .topbar nav a:first-child { display:inline; }
   .topbar .avatar { display:none; }
 }
+
+body[data-page="collection"] main > .collection-panel {
+ display:block; margin:32px auto; max-width:1100px; padding:24px;
+ background:#18221b; border:1px solid #35443a; border-radius:18px;
+}
+.collection-form {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;margin:24px 0}
+.collection-form label {display:grid;gap:7px;color:#b5c5b8;font-size:14px}
+.collection-form input,.collection-form select,.collection-form button,.owned-row button {
+ background:#233126;color:#e5efdf;border:1px solid #63795d;border-radius:9px;padding:10px;min-width:0
+}
+.owned-totals,.owned-row {padding:14px;margin:10px 0;background:#223027;border-radius:10px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+.partner-panel {max-width:1100px;margin:32px auto;padding:24px;background:#18221b;border:1px solid #35443a;border-radius:18px}
+.partner-panel a {color:#d3ff6a;text-decoration:underline}
+body[data-page] main > .partner-panel { display:block; }

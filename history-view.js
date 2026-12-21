@@ -6,11 +6,16 @@
   const title=document.createElement('h3');
   title.textContent='Historique des relevés';
   const note=document.createElement('p');
+  const link=document.createElement('a');
+  link.textContent='Ouvrir la fiche publique ↗';
   const chart=document.createElement('div');
-  panel.append(title,note,chart);
+  panel.append(title,note,chart,link);
   dialog.querySelector('.dialog-info').append(panel);
   const format=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
   function display(){
+    const url=window.POKE_CARD_PAGES?.[focusedCard?.id];
+    link.hidden=!url;
+    if(url)link.href=url;
     const points=(history[focusedCard?.id]||[]).filter(p=>Number.isFinite(p.price)&&p.price>0)
       .sort((a,b)=>a.date.localeCompare(b.date));
     chart.replaceChildren();

@@ -48,3 +48,59 @@ L’assistant de collection applique des règles explicites aux prix connus de l
 Les taux de tirage présentés pour 30th Celebration et Pitch Black viennent d’échantillons d’ouvertures compilés par la communauté. TCGdex ne fournit pas de taux de tirage par collection, rareté ou carte ; la probabilité exacte d’une carte précise n’est pas connue. Aucun pourcentage n’est inventé pour les autres extensions. Ces estimations ne sont pas publiées officiellement par Pokémon et ne garantissent pas le résultat d’un paquet.
 
 Ce prototype sert à comparer et suivre des cartes ; ses indicateurs ne sont pas des recommandations personnalisées ni une promesse de rendement. Les cartes peuvent perdre de la valeur, être difficiles à revendre ou être contrefaites. Il n’est pas affilié à Pokémon.
+
+## Mon classeur et fiches indexables
+
+Mon classeur enregistre les exemplaires, leur coût, leur état et leur note dans le navigateur.
+Le total compare le coût aux tendances Cardmarket disponibles, sans ajustement de grade ou de frais.
+Les cartes sans cote sont exclues de la valeur estimée. Le CSV et la sauvegarde JSON sont disponibles.
+Les fiches publiques sous carte/ couvrent actuellement la sélection de cartes cotées en cache.
+Pour les régénérer, lancer python3 scripts/build-card-pages.py après scripts/build-pages.py.
+
+## Conversion et partenaires
+
+Les prix scellés restent exprimés en USD avec une conversion indicative en EUR au taux daté
+de Frankfurter. Le dernier taux publié reste disponible hors ligne. Les alertes scellées
+continuent de comparer leurs seuils en USD. Le script scripts/update-fx.py actualise le taux.
+
+Pour activer les liens partenaires, renseigner dans partners.js les URL fournies par les
+programmes auxquels l’éditeur a été accepté. Les liens sont alors signalés comme affiliés.
+Aucun compte partenaire ni abonnement payant n’est créé par ce projet.
+
+## Services restant à mettre en place
+
+GitHub Pages héberge les fichiers statiques. Les comptes synchronisés et alertes par e-mail
+nécessitent un service hébergé et un fournisseur de messagerie configurés par l’éditeur.
+Les alertes actuelles sont vérifiées dans le navigateur ouvert. Le workflow GitHub Actions
+fourni nécessite l’activation des actions et la publication des nouvelles données sur Pages.
+Un domaine personnalisé doit être enregistré et configuré par son propriétaire.
+Les options Pro proposées restent à définir et à mettre en place avant toute facturation.
+
+## Publication
+
+Copier le contenu du dossier à la racine du dépôt GitHub Pages existant, y compris
+les dossiers carte/, scripts/ et .github/. Le site fonctionne sans installation.
+Les pages HTML et fichiers JavaScript générés sont inclus. Vérifier ensuite que Pages
+publie la branche voulue. Les changements effectués par GitHub Actions avec le jeton
+standard ne déclenchent pas automatiquement une publication Pages depuis une branche.
+Pour publier automatiquement les relevés, configurer Pages avec un workflow de
+déploiement ou republier la branche après la collecte.
+
+Les pages individuelles couvrent la sélection actuellement cotée, soit 25 fiches.
+Le catalogue français contient les références de TCGdex enregistrées lors du dernier relevé.
+Une fiche sans cote peut demander une actualisation à la source. Les autres langues
+dépendent de TCGdex. Le catalogue et les cotes peuvent être incomplets.
+
+## Brouillons d’alertes
+
+Lorsqu’un seuil est franchi sur la page Produits scellés, un lien prépare un
+brouillon dans la messagerie de l’utilisateur. L’envoi reste manuel et nécessite
+une messagerie configurée. Les alertes ne sont pas envoyées lorsque le site est fermé.
+
+Le script `python3 scripts/price-alert-digest.py scripts/alerts-example.json`
+prépare aussi des brouillons au format JSON à partir des prix publiés. Il ne
+stocke aucune adresse et n’envoie aucun message.
+
+La sauvegarde JSON permet de transférer manuellement le classeur, les favoris
+et les alertes entre appareils. Les comptes synchronisés et l’envoi automatique
+par e-mail restent à mettre en place avec un service hébergé.

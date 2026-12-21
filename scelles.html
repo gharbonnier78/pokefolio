@@ -52,7 +52,7 @@
           <p id="sealed-chart-note"></p>
           <form id="sealed-alert-form">
             <label>Déclencher l’alerte <select id="sealed-rule"><option value="average">Sous la moyenne de l’historique</option><option value="target">Sous un prix cible du produit</option><option value="unit">Sous un prix cible par booster</option></select></label>
-            <label id="sealed-target-label" hidden>Prix cible en dollars US <input id="sealed-target" type="number" min="0.01" step="0.01" value="10" /></label>
+            <label id="sealed-target-label" hidden>Prix cible en dollars US (seuil des alertes) <input id="sealed-target" type="number" min="0.01" step="0.01" value="10" /></label>
             <label id="sealed-units-label" hidden>Nombre de boosters dans le produit <input id="sealed-units" type="number" min="1" step="1" value="1" /></label>
             <label><input id="sealed-notify" type="checkbox" /> Notification du navigateur si autorisée</label>
             <button type="submit" id="sealed-alert-add" disabled>Créer l’alerte</button>
@@ -60,8 +60,26 @@
           <a id="sealed-buy" target="_blank" rel="noopener noreferrer" hidden>Voir les offres ↗</a>
         </aside>
       </div>
-      <div class="sealed-panel"><h3>Mes alertes</h3><p>Les alertes sont enregistrées sur cet appareil et vérifiées lorsque le site est ouvert et actualisé.</p><div id="sealed-alerts" aria-live="polite"></div></div>
-      <p class="sealed-source">Source des prix en dollars US <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV / TCGplayer ↗</a>. La couverture des produits varie. Les courbes utilisent les relevés conservés sur cet appareil depuis leur première consultation.</p>
+      <div class="sealed-panel"><h3>Mes alertes</h3><p>Les alertes sont vérifiées lorsque le site est ouvert et actualisé. Si un seuil est franchi, tu peux préparer un e-mail à envoyer depuis ta messagerie.</p><div id="sealed-alerts" aria-live="polite"></div></div>
+      <p class="sealed-source">Prix d’origine en dollars US, conversion indicative en euros <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV / TCGplayer ↗</a>. La couverture des produits varie. Les courbes utilisent les relevés datés publiés avec le catalogue.</p>
+    </section>
+    <section class="collection-panel">
+      <p class="eyebrow">MES CARTES POSSÉDÉES</p>
+      <h2>Mon classeur</h2>
+      <p>Enregistre tes exemplaires et compare leur coût aux prix tendance disponibles. Les estimations ne tiennent pas compte de la note de certification ni des frais.</p>
+      <form id="collection-form" class="collection-form">
+        <label>Carte <select id="owned-card" required></select></label>
+        <label>Prix d’achat unitaire (€) <input id="owned-cost" type="number" min="0" step="0.01" required></label>
+        <label>Quantité <input id="owned-quantity" type="number" min="1" max="9999" value="1" required></label>
+        <label>État <select id="owned-condition"><option>Mint</option><option>Near Mint</option><option>Excellent</option><option>Bon</option><option>Joué</option><option>PSA</option><option>PCA</option></select></label>
+        <label>Note si gradée <input id="owned-grade" type="text" maxlength="20" placeholder="ex. 9"></label>
+        <button type="submit">Ajouter au classeur</button>
+      </form>
+      <p id="owned-status" role="status"></p>
+      <div id="owned-totals" class="owned-totals"></div>
+      <div id="owned-list"></div>
+      <div class="backup-actions"><button type="button" id="owned-export">Exporter en CSV</button></div>
+      <p>Le classeur est conservé sur cet appareil. La sauvegarde JSON est disponible dans Ma watchlist.</p>
     </section>
     <section class="backup-panel">
       <p class="eyebrow">MES DONNÉES</p>
@@ -75,16 +93,22 @@
       <p id="backup-status" role="status"></p>
     </section>
   </main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><span>Un outil de suivi pour les collectionneurs.</span><span>Non affilié à Pokémon.</span><a href="mentions.html">Sources et mentions</a></footer>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><span>Un outil de suivi pour les collectionneurs.</span><span>Non affilié à Pokémon.</span><a href="cartes.html">Fiches de cartes</a><a href="mentions.html">Sources et mentions</a></footer>
   <dialog class="card-dialog" id="card-dialog"><button class="dialog-close" id="dialog-close" aria-label="Fermer">×</button><div class="dialog-card-layout"><div class="dialog-art"><img id="dialog-image" alt="" /><span id="dialog-image-fallback" hidden>Image indisponible</span></div><div class="dialog-info"><p class="eyebrow">FICHE CARTE</p><h2 id="dialog-title">Carte Pokémon</h2><p id="dialog-set"></p><p class="dialog-printing" id="dialog-printing"></p><div class="dialog-price"><span>Prix tendance Cardmarket</span><strong id="dialog-price-value">Prix indisponible</strong><small id="dialog-change"></small><button type="button" id="refresh-card-price">Actualiser le prix</button></div><div class="dialog-odds-box"><label for="dialog-pack-count">Chance estimée d’obtenir cette carte · nombre de boosters</label><input id="dialog-pack-count" type="number" min="1" max="1000" value="6" /><p class="dialog-odds" id="dialog-odds">Taux observés en chargement…</p><a id="dialog-pull-source" href="https://www.poke-life.com/data/" target="_blank" rel="noopener noreferrer">Source des taux · données communautaires ↗</a></div><p class="dialog-liquidity" id="dialog-liquidity">Compare les offres et les ventes conclues sur les plateformes.</p><div class="dialog-market-links" id="dialog-market-links"></div><div class="dialog-chart-wrap"><h3>Repères de prix</h3><p>Moyennes 30 jours, 7 jours et 1 jour — pas l’historique quotidien des ventes.</p><div id="dialog-chart"></div></div><a id="dialog-source" target="_blank" rel="noopener noreferrer">Voir la fiche source ↗</a></div></div></dialog>
   <script src="odds.js"></script>
   <script src="card-cache.js"></script>
   <script src="card-history.js"></script>
   <script src="app.js"></script>
+  <script src="fx-data.js"></script>
+  <script src="fx.js"></script>
   <script src="sealed-data.js"></script>
   <script src="sealed.js"></script>
+  <script src="partners.js"></script>
+  <script src="partners-view.js"></script>
+  <script src="collection.js"></script>
   <script src="backup.js"></script>
   <script src="pages.js"></script>
+  <script src="card-pages.js"></script>
   <script src="history-view.js"></script>
 </body>
 </html>
