@@ -20,7 +20,11 @@ Sources et limites sont décrites dans la [documentation TCGCSV](https://tcgcsv.
 
 ## Données
 
-Le catalogue et les collections sont chargés depuis l’API publique TCGdex. La sélection d’une langue puis d’une collection ouvre ses cartes par pages de 24 ; TCGdex prend en charge plusieurs langues, avec des niveaux de complétude variables. Les images et fiches sont servies par TCGdex ; les valeurs Cardmarket en euros ne sont affichées que lorsqu’elles existent. Le graphique compare les moyennes 30 jours, 7 jours et 1 jour fournies par la source ; ce ne sont pas des cotations quotidiennes ni une prédiction. Les variantes de première édition apparaissent quand la fiche les référence. Des variantes peuvent être rapprochées imparfaitement, et certains prix ou visuels peuvent manquer. Les liens Cardmarket, eBay et Leboncoin ouvrent des recherches ; le site ne dispose pas de données fiables sur les délais, le nombre d’offres ou la facilité réelle de vente.
+Le catalogue français est inclus dans card-cache.js pour permettre la recherche et la navigation même si TCGdex est temporairement inaccessible. Il représente les cartes référencées par TCGdex lors du dernier relevé. Les autres langues sont chargées depuis TCGdex. Les images restent hébergées par TCGdex. Une sélection de prix est enregistrée avec sa date de relevé ; les autres fiches demandent leur prix à TCGdex. Le bouton d’actualisation d’une fiche tente de récupérer le dernier prix disponible. Les prix peuvent manquer ou correspondre à une variante différente.
+
+Pour reconstruire le catalogue, lance python3 scripts/build-card-cache.py. Le graphique compare les moyennes 30 jours, 7 jours et 1 jour fournies par la source. Il ne représente pas des cotations quotidiennes. Les liens Cardmarket, eBay et Leboncoin ouvrent des recherches ; le site ne dispose pas de données fiables sur les délais, le nombre d’offres ou la facilité réelle de vente.
+
+Dans Ma watchlist, les boutons de sauvegarde exportent et importent les cartes suivies et les alertes sur les produits scellés. L’import ajoute les données à celles déjà présentes. Il n’existe pas de compte ni de synchronisation automatique entre appareils.
 
 L’assistant de collection applique des règles explicites aux prix connus de la page courante et de la watchlist. Il classe des pistes selon le budget, la proximité des moyennes, les baisses récentes ou la rareté indiquée. Il n’appelle pas de modèle génératif externe et n’est pas une recommandation d’investissement.
 

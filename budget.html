@@ -62,13 +62,26 @@
       <div class="sealed-panel"><h3>Mes alertes</h3><p>Les alertes sont enregistrées sur cet appareil et vérifiées lorsque le site est ouvert et actualisé.</p><div id="sealed-alerts" aria-live="polite"></div></div>
       <p class="sealed-source">Source des prix en dollars US <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV / TCGplayer ↗</a>. La couverture des produits varie. Les courbes utilisent les relevés conservés sur cet appareil depuis leur première consultation.</p>
     </section>
+    <section class="backup-panel">
+      <p class="eyebrow">MES DONNÉES</p>
+      <h2>Sauvegarder ma liste et mes alertes</h2>
+      <p>Télécharge un fichier pour retrouver tes données sur un autre appareil. Les données restent sur ton navigateur jusqu’à l’importation.</p>
+      <div class="backup-actions">
+        <button type="button" id="backup-export">Télécharger ma sauvegarde</button>
+        <button type="button" id="backup-import">Importer une sauvegarde</button>
+        <input type="file" id="backup-file" accept=".json,application/json" hidden />
+      </div>
+      <p id="backup-status" role="status"></p>
+    </section>
   </main>
   <footer><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><span>Un outil de suivi pour les collectionneurs.</span><span>Non affilié à Pokémon.</span></footer>
-  <dialog class="card-dialog" id="card-dialog"><button class="dialog-close" id="dialog-close" aria-label="Fermer">×</button><div class="dialog-card-layout"><div class="dialog-art"><img id="dialog-image" alt="" /><span id="dialog-image-fallback" hidden>Image indisponible</span></div><div class="dialog-info"><p class="eyebrow">FICHE CARTE</p><h2 id="dialog-title">Carte Pokémon</h2><p id="dialog-set"></p><p class="dialog-printing" id="dialog-printing"></p><div class="dialog-price"><span>Prix tendance Cardmarket</span><strong id="dialog-price-value">Prix indisponible</strong><small id="dialog-change"></small></div><div class="dialog-odds-box"><label for="dialog-pack-count">Chance estimée d’obtenir cette carte · nombre de boosters</label><input id="dialog-pack-count" type="number" min="1" max="1000" value="6" /><p class="dialog-odds" id="dialog-odds">Taux observés en chargement…</p><a id="dialog-pull-source" href="https://www.poke-life.com/data/" target="_blank" rel="noopener noreferrer">Source des taux · données communautaires ↗</a></div><p class="dialog-liquidity" id="dialog-liquidity">Compare les offres et les ventes conclues sur les plateformes.</p><div class="dialog-market-links" id="dialog-market-links"></div><div class="dialog-chart-wrap"><h3>Repères de prix</h3><p>Moyennes 30 jours, 7 jours et 1 jour — pas l’historique quotidien des ventes.</p><div id="dialog-chart"></div></div><a id="dialog-source" target="_blank" rel="noopener noreferrer">Voir la fiche source ↗</a></div></div></dialog>
+  <dialog class="card-dialog" id="card-dialog"><button class="dialog-close" id="dialog-close" aria-label="Fermer">×</button><div class="dialog-card-layout"><div class="dialog-art"><img id="dialog-image" alt="" /><span id="dialog-image-fallback" hidden>Image indisponible</span></div><div class="dialog-info"><p class="eyebrow">FICHE CARTE</p><h2 id="dialog-title">Carte Pokémon</h2><p id="dialog-set"></p><p class="dialog-printing" id="dialog-printing"></p><div class="dialog-price"><span>Prix tendance Cardmarket</span><strong id="dialog-price-value">Prix indisponible</strong><small id="dialog-change"></small><button type="button" id="refresh-card-price">Actualiser le prix</button></div><div class="dialog-odds-box"><label for="dialog-pack-count">Chance estimée d’obtenir cette carte · nombre de boosters</label><input id="dialog-pack-count" type="number" min="1" max="1000" value="6" /><p class="dialog-odds" id="dialog-odds">Taux observés en chargement…</p><a id="dialog-pull-source" href="https://www.poke-life.com/data/" target="_blank" rel="noopener noreferrer">Source des taux · données communautaires ↗</a></div><p class="dialog-liquidity" id="dialog-liquidity">Compare les offres et les ventes conclues sur les plateformes.</p><div class="dialog-market-links" id="dialog-market-links"></div><div class="dialog-chart-wrap"><h3>Repères de prix</h3><p>Moyennes 30 jours, 7 jours et 1 jour — pas l’historique quotidien des ventes.</p><div id="dialog-chart"></div></div><a id="dialog-source" target="_blank" rel="noopener noreferrer">Voir la fiche source ↗</a></div></div></dialog>
   <script src="odds.js"></script>
+  <script src="card-cache.js"></script>
   <script src="app.js"></script>
   <script src="sealed-data.js"></script>
   <script src="sealed.js"></script>
+  <script src="backup.js"></script>
   <script src="pages.js"></script>
 </body>
 </html>
