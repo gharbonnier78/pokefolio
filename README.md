@@ -1,0 +1,29 @@
+# Pokéfolio
+
+Un prototype de tableau de bord pour explorer le catalogue de cartes Pokémon : choix de langue et de collection, recherche par nom, fiches détaillées avec image, prix et repères Cardmarket, liens de recherche pour acheter ou comparer les ventes, assistant de collection selon le budget et la tendance, estimations de taux de tirage, watchlist locale et calculateur de budget.
+
+Ouvre `index.html` dans un navigateur. La watchlist est enregistrée dans le navigateur.
+
+Le menu ouvre des pages séparées pour Explorer, Produits scellés, Assistant, Watchlist, Budget, Taux de tirage et le guide. Garde tous les fichiers HTML et les fichiers CSS et JavaScript dans le même dossier lors de la publication. Après une modification de la structure de `index.html`, lance `python3 scripts/build-pages.py` pour régénérer les autres pages.
+
+## Produits scellés
+
+La rubrique Produits scellés contient les boosters, bundles, displays et coffrets identifiés dans le catalogue Pokémon de TCGCSV. Les prix de marché TCGplayer sont en dollars américains. La couverture dépend des produits référencés et la classification des types est automatique. Les produits sans prix restent visibles.
+
+Choisis un produit pour voir ses relevés, ouvrir sa fiche TCGplayer et créer une alerte sous la moyenne des relevés précédents, sous un montant cible ou sous un prix par booster. Pour ce dernier choix, indique le nombre de boosters du produit. Le prix par booster répartit tout le prix du coffret entre les boosters et ne valorise pas les accessoires.
+
+Les alertes sont enregistrées dans le navigateur et évaluées à l’ouverture du site avec le dernier relevé publié. Les notifications facultatives demandent l’autorisation du navigateur. Elles ne sont pas envoyées lorsque le site est fermé. Le catalogue fourni contient des relevés historiques hebdomadaires lorsque disponibles.
+
+Pour actualiser les prix, exécute `python3 scripts/sync-sealed.py` depuis ce dossier. Le script conserve les relevés précédents et ajoute au plus un relevé par jour UTC. Le workflow `.github/workflows/sealed-prices.yml` peut effectuer cette mise à jour chaque jour après publication sur GitHub si les actions et l’écriture du dépôt sont autorisées. Le site doit ensuite être publié à nouveau pour afficher les nouvelles données. `scripts/backfill-sealed.py` permet d’importer des archives hebdomadaires avec 7-Zip installé.
+
+Sources et limites sont décrites dans la [documentation TCGCSV](https://tcgcsv.com/docs) et sa [FAQ](https://tcgcsv.com/faq). Les prix sont des indicateurs de marché américains et peuvent différer des offres françaises. Aucune disponibilité ni vente future n’est garantie.
+
+## Données
+
+Le catalogue et les collections sont chargés depuis l’API publique TCGdex. La sélection d’une langue puis d’une collection ouvre ses cartes par pages de 24 ; TCGdex prend en charge plusieurs langues, avec des niveaux de complétude variables. Les images et fiches sont servies par TCGdex ; les valeurs Cardmarket en euros ne sont affichées que lorsqu’elles existent. Le graphique compare les moyennes 30 jours, 7 jours et 1 jour fournies par la source ; ce ne sont pas des cotations quotidiennes ni une prédiction. Les variantes de première édition apparaissent quand la fiche les référence. Des variantes peuvent être rapprochées imparfaitement, et certains prix ou visuels peuvent manquer. Les liens Cardmarket, eBay et Leboncoin ouvrent des recherches ; le site ne dispose pas de données fiables sur les délais, le nombre d’offres ou la facilité réelle de vente.
+
+L’assistant de collection applique des règles explicites aux prix connus de la page courante et de la watchlist. Il classe des pistes selon le budget, la proximité des moyennes, les baisses récentes ou la rareté indiquée. Il n’appelle pas de modèle génératif externe et n’est pas une recommandation d’investissement.
+
+Les taux de tirage présentés pour 30th Celebration et Pitch Black viennent d’échantillons d’ouvertures compilés par la communauté. TCGdex ne fournit pas de taux de tirage par collection, rareté ou carte ; la probabilité exacte d’une carte précise n’est pas connue. Aucun pourcentage n’est inventé pour les autres extensions. Ces estimations ne sont pas publiées officiellement par Pokémon et ne garantissent pas le résultat d’un paquet.
+
+Ce prototype sert à comparer et suivre des cartes ; ses indicateurs ne sont pas des recommandations personnalisées ni une promesse de rendement. Les cartes peuvent perdre de la valeur, être difficiles à revendre ou être contrefaites. Il n’est pas affilié à Pokémon.

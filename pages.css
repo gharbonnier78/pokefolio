@@ -1,0 +1,22 @@
+/* Each document displays the sections belonging to its page. */
+body[data-page] main > section { display: none; }
+body[data-page="explore"] main > .hero,
+body[data-page="explore"] main > .market,
+body[data-page="watchlist"] main > .market,
+body[data-page="sealed"] main > .sealed,
+body[data-page="advisor"] main > .advisor,
+body[data-page="rates"] main > .hit-rates { display: block; }
+body[data-page="budget"] main > .planner,
+body[data-page="guide"] main > .guide { display: grid; }
+body[data-page="explore"] main > .hero { display: grid; }
+body[data-page="watchlist"] .market > :not(.market-heading):not(.card-grid):not(.empty):not(.catalog-pager) { display:none; }
+.topbar nav { overflow-x: auto; scrollbar-width: thin; }
+.topbar nav a { white-space: nowrap; }
+.topbar nav a[aria-current="page"] { color: var(--lime); }
+body:not([data-page="explore"]) main { min-height: 65vh; }
+@media(max-width:850px) {
+  .topbar { gap:12px; }
+  .topbar nav { flex:1; justify-content:flex-start; padding:8px 0; }
+  .topbar nav a:first-child { display:inline; }
+  .topbar .avatar { display:none; }
+}
