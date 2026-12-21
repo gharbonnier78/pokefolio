@@ -1,5 +1,22 @@
 # Pokéfolio
 
+## Relevés et publication
+
+Les relevés des cartes sélectionnées sont enregistrés dans card-history.js. Le script
+scripts/collect-card-history.py collecte au plus un relevé de prix tendance Cardmarket
+par jour UTC. Les points représentent les observations de la source, pas les ventes
+individuelles. Une seule observation ne suffit pas à tracer une évolution.
+
+Le workflow de mise à jour des produits scellés collecte également les relevés des
+cartes sélectionnées. Son exécution planifiée dépend de GitHub Actions et des
+autorisations du dépôt. Les historiques existants restent disponibles en cas d’échec
+de la source. La collecte ne couvre pas toutes les cartes du catalogue.
+
+La page mentions.html présente les sources, les limites et les droits des visuels.
+Les coordonnées de l’éditeur et les conditions commerciales doivent être complétées
+avant une exploitation commerciale. Le plan sitemap.xml facilite la découverte des
+pages par les moteurs de recherche. Aucun trafic ou revenu n’est garanti.
+
 Un prototype de tableau de bord pour explorer le catalogue de cartes Pokémon : choix de langue et de collection, recherche par nom, fiches détaillées avec image, prix et repères Cardmarket, liens de recherche pour acheter ou comparer les ventes, assistant de collection selon le budget et la tendance, estimations de taux de tirage, watchlist locale et calculateur de budget.
 
 Ouvre `index.html` dans un navigateur. La watchlist est enregistrée dans le navigateur.

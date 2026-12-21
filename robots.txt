@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /pokefolio/
+Sitemap: https://gharbonnier78.github.io/pokefolio/sitemap.xml

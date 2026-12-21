@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#111712" />
   <meta name="description" content="Explore les tendances et suis la valeur de cartes Pokémon de collection." />
+  <link rel="canonical" href="https://gharbonnier78.github.io/pokefolio/guide.html" />
   <title>Le guide — Pokéfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,14 +75,16 @@
       <p id="backup-status" role="status"></p>
     </section>
   </main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><span>Un outil de suivi pour les collectionneurs.</span><span>Non affilié à Pokémon.</span></footer>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><span>Un outil de suivi pour les collectionneurs.</span><span>Non affilié à Pokémon.</span><a href="mentions.html">Sources et mentions</a></footer>
   <dialog class="card-dialog" id="card-dialog"><button class="dialog-close" id="dialog-close" aria-label="Fermer">×</button><div class="dialog-card-layout"><div class="dialog-art"><img id="dialog-image" alt="" /><span id="dialog-image-fallback" hidden>Image indisponible</span></div><div class="dialog-info"><p class="eyebrow">FICHE CARTE</p><h2 id="dialog-title">Carte Pokémon</h2><p id="dialog-set"></p><p class="dialog-printing" id="dialog-printing"></p><div class="dialog-price"><span>Prix tendance Cardmarket</span><strong id="dialog-price-value">Prix indisponible</strong><small id="dialog-change"></small><button type="button" id="refresh-card-price">Actualiser le prix</button></div><div class="dialog-odds-box"><label for="dialog-pack-count">Chance estimée d’obtenir cette carte · nombre de boosters</label><input id="dialog-pack-count" type="number" min="1" max="1000" value="6" /><p class="dialog-odds" id="dialog-odds">Taux observés en chargement…</p><a id="dialog-pull-source" href="https://www.poke-life.com/data/" target="_blank" rel="noopener noreferrer">Source des taux · données communautaires ↗</a></div><p class="dialog-liquidity" id="dialog-liquidity">Compare les offres et les ventes conclues sur les plateformes.</p><div class="dialog-market-links" id="dialog-market-links"></div><div class="dialog-chart-wrap"><h3>Repères de prix</h3><p>Moyennes 30 jours, 7 jours et 1 jour — pas l’historique quotidien des ventes.</p><div id="dialog-chart"></div></div><a id="dialog-source" target="_blank" rel="noopener noreferrer">Voir la fiche source ↗</a></div></div></dialog>
   <script src="odds.js"></script>
   <script src="card-cache.js"></script>
+  <script src="card-history.js"></script>
   <script src="app.js"></script>
   <script src="sealed-data.js"></script>
   <script src="sealed.js"></script>
   <script src="backup.js"></script>
   <script src="pages.js"></script>
+  <script src="history-view.js"></script>
 </body>
 </html>
