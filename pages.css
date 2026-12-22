@@ -78,3 +78,13 @@ body[data-page="releases"] main > .release-browser { display:block; max-width:11
 #release-open { display:inline-block; margin-bottom:12px; text-decoration:none; }
 #release-open[hidden] { display:none; }
 #release-products h3, #release-cards h3 { margin:18px 0 8px; }
+
+body[data-page="sealed"] main > .release-browser { display:block; max-width:1100px; margin-top:32px; }
+
+/* Produits scellés regroupe aussi collections, classeur et taux de tirage */
+body[data-page="sealed"] main { display:flex; flex-direction:column; }
+body[data-page="sealed"] main > .sealed { order:1; }
+body[data-page="sealed"] main > .release-browser { order:2; }
+body[data-page="sealed"] main > .collection-panel { order:3; display:block; margin:32px auto; width:100%; max-width:1100px; padding:24px; background:#18221b; border:1px solid #35443a; border-radius:18px; }
+body[data-page="sealed"] main > .backup-panel { order:4; display:block; margin:24px auto; width:100%; max-width:1100px; padding:24px; border:1px solid #35443a; border-radius:18px; background:#18221b; }
+body[data-page="sealed"] main > .hit-rates { order:5; display:block; }

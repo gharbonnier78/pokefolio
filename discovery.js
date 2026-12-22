@@ -3,7 +3,7 @@
   const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const dateLabel=d=>d?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')):'Date inconnue';
   const main=document.querySelector('#year-browser');
-  if(main){
+  if(main){try{
     const sets=window.POKE_CARD_CACHE?.sets||[];
     const years=[...new Set(sets.map(s=>releases.sets[s.id]?.releaseDate?.slice(0,4)||'unknown'))].sort((a,b)=>a==='unknown'?1:b==='unknown'?-1:Number(b)-Number(a));
     const yearSelect=document.querySelector('#release-year'),setSelect=document.querySelector('#release-set'),list=document.querySelector('#release-list'),summary=document.querySelector('#release-summary'),products=document.querySelector('#release-products'),cards=document.querySelector('#release-cards');
@@ -56,7 +56,7 @@
       if(filtered.length)showSet(filtered[0].id);
     }
     yearSelect.onchange=showYear;setSelect.onchange=()=>showSet(setSelect.value);showYear();
-  }
+  }catch(error){const out=document.querySelector('#release-summary');if(out)out.textContent='Impossible de charger les collections : '+error.message}}
   // Show documented pull estimates beside cards when a detailed record exists.
   const grid=document.querySelector('#card-grid');
   if(grid && window.PokeOdds){

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="discovery.css" />
 </head>
 <body data-page="sealed">
-  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><nav aria-label="Navigation principale"><a href="index.html">Explorer</a><a href="scelles.html" aria-current="page">Produits scellés</a><a href="collections.html">Collections</a><a id="watch-nav" href="watchlist.html">Ma watchlist <span id="watch-count">0</span></a><a href="budget.html">Budget</a><a href="taux.html">Taux de tirage</a><a href="guide.html">Le guide</a></nav><button class="avatar" aria-label="Profil">N</button></header>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><nav aria-label="Navigation principale"><a href="index.html">Explorer</a><a href="scelles.html" aria-current="page">Produits scellés</a><a id="watch-nav" href="watchlist.html">Ma watchlist <span id="watch-count">0</span></a><a href="budget.html">Budget</a><a href="guide.html">Le guide</a></nav><button class="avatar" aria-label="Profil">N</button></header>
   <main id="home">
     <section class="hero"><div class="hero-content"><div class="market-status"><i></i> LE MARCHÉ DES CARTES, EN UN COUP D’ŒIL</div><h1>Collectionne avec<br />un coup <em>d’avance.</em></h1><p>Compare les prix du marché, les tendances et les taux de tirage estimés avant de décider.</p><form class="search" id="search-form"><span>⌕</span><input id="search-input" type="search" placeholder="Cherche un Pokémon, une série…" aria-label="Rechercher une carte Pokémon" /><button type="submit">Explorer <b>→</b></button></form><div class="hero-tags"><span>À suivre :</span><button data-query="Pikachu">Pikachu</button><button data-query="Dracaufeu">Dracaufeu</button><button data-query="Évoli">Évoli</button></div></div><div class="hero-visual" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-card"><div class="hero-card-top"><span>CARTE DU MARCHÉ</span><span>✦</span></div><div class="monster" id="hero-card-art">✦</div><div class="hero-card-bottom"><strong id="hero-name">Dracaufeu-ex</strong><span>151 · 199/165</span><div class="hero-value"><b id="hero-price">Prix en chargement…</b><small id="hero-change">Cardmarket</small></div></div></div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span><div class="float-note"><span>↗</span><div><b>Source marché</b><small>Prix Cardmarket via TCGdex</small></div></div></div><div class="hero-foot"><span>✳ Prix du marché</span><span>✳ Tendances visibles</span><span>✳ Décision éclairée</span></div></section>
     <section class="market" id="market"><div class="market-heading"><div><p class="eyebrow">TON RADAR DE COLLECTION</p><h2>Explore le <em>marché.</em></h2><p style="max-width:620px;margin:8px 0 0;color:#94a196;font-size:10px;line-height:1.6">Les cartes dont la moyenne 7 jours est sous leur moyenne 30 jours apparaissent d’abord : une piste à vérifier, pas un conseil d’achat.</p></div><div class="market-date"><span class="demo-dot"></span><span id="source-status">CHARGEMENT DES PRIX</span><small>Cardmarket via TCGdex</small></div></div>
@@ -64,7 +64,7 @@
       <div class="sealed-panel" id="sealed-related" hidden><h3 id="sealed-related-title">Cartes du paquet</h3><p id="sealed-related-note"></p><label>Nombre de boosters <input id="related-packs" type="number" min="1" max="1000" value="1"></label><div id="sealed-related-grid" class="release-card-grid"></div><button id="sealed-related-more" type="button" hidden>Afficher plus</button></div><div class="sealed-panel"><h3>Mes alertes</h3><p>Les alertes sont vérifiées lorsque le site est ouvert et actualisé. Si un seuil est franchi, tu peux préparer un e-mail à envoyer depuis ta messagerie.</p><div id="sealed-alerts" aria-live="polite"></div></div>
       <p class="sealed-source">Prix d’origine en dollars US, conversion indicative dans la devise choisie <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV / TCGplayer ↗</a>. La couverture des produits varie. Les courbes utilisent les relevés datés publiés avec le catalogue.</p>
     </section>
-    <section class="collection-panel">
+    <section class="collection-panel" id="classeur">
       <p class="eyebrow">MES CARTES POSSÉDÉES</p>
       <h2>Mon classeur</h2>
       <p>Enregistre tes exemplaires et compare leur coût aux prix tendance disponibles. Les estimations ne tiennent pas compte de la note de certification ni des frais.</p>
@@ -92,6 +92,17 @@
         <input type="file" id="backup-file" accept=".json,application/json" hidden />
       </div>
       <p id="backup-status" role="status"></p>
+    </section>
+      <section class="release-browser" id="year-browser">
+      <p class="eyebrow">COLLECTIONS ET PRODUITS LIÉS</p>
+      <h2>Choisis une <em>année.</em></h2>
+      <label>Année<select id="release-year"></select></label>
+      <label>Collection<select id="release-set"></select></label>
+      <div id="release-list"></div>
+      <p id="release-summary">Chargement des collections…</p>
+      <a id="release-open" href="index.html" hidden>Ouvrir dans l’explorateur ↗</a>
+      <div id="release-products"></div>
+      <div id="release-cards"></div>
     </section>
   </main>
   <footer><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><span>Un outil de suivi pour les collectionneurs.</span><span>Non affilié à Pokémon.</span><a href="cartes.html">Fiches de cartes</a><a href="mentions.html">Sources et mentions</a></footer>
