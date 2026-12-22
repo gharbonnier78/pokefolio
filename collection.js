@@ -2,7 +2,7 @@
   const key='pokefolio-owned-v1', $=id=>document.getElementById(id);
   const catalog=window.POKE_CARD_CACHE||{cards:[],details:{}};
   const cards=new Map(catalog.cards.map(c=>[c.id,c]));
-  const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
+  const money=n=>window.PokeDisplay?.format(n)??new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
   const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   let owned=[];
   try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))owned=saved.filter(x=>cards.has(x.id)&&Number.isFinite(x.cost)&&x.cost>=0&&Number.isInteger(x.quantity)&&x.quantity>0)}catch{}
@@ -38,7 +38,7 @@
   }
   $('collection-form').addEventListener('submit',e=>{
     e.preventDefault();
-    const id=select.value,cost=Number($('owned-cost').value),quantity=Number($('owned-quantity').value);
+    const id=select.value,inputCost=Number($('owned-cost').value),cost=window.PokeDisplay?.convert(inputCost,window.PokeDisplay.currency(),'EUR')??inputCost,quantity=Number($('owned-quantity').value);
     if(!cards.has(id)||!Number.isFinite(cost)||cost<0||!Number.isInteger(quantity)||quantity<1)return;
     owned.push({id,cost,quantity,condition:$('owned-condition').value,grade:$('owned-grade').value.trim()});
     persist();$('owned-status').textContent='Carte ajoutée au classeur.';
@@ -55,5 +55,7 @@
     for(const x of items)if(x&&cards.has(x.id)&&Number.isFinite(x.cost)&&x.cost>=0&&Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=9999&&typeof x.condition==='string'&&!owned.some(y=>JSON.stringify(y)===JSON.stringify(x)))owned.push({id:x.id,cost:x.cost,quantity:x.quantity,condition:x.condition.slice(0,40),grade:String(x.grade||'').slice(0,20)});
     persist();
   }};
+  const costInput=$('owned-cost'),costLabel=document.querySelector('label[for="owned-cost"]');
+  if(costLabel && window.PokeDisplay)costLabel.textContent='Prix d’achat unitaire ('+window.PokeDisplay.currency()+')';
   render();
 })();

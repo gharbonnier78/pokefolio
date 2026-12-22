@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="catalog.css" />
   <link rel="stylesheet" href="sealed.css" />
   <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="discovery.css" />
 </head>
 <body data-page="watchlist">
   <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>pokéfolio<span class="brand-dot">.</span></span></a><nav aria-label="Navigation principale"><a href="index.html">Explorer</a><a href="scelles.html">Produits scellés</a><a href="assistant.html">Assistant</a><a id="watch-nav" href="watchlist.html" aria-current="page">Ma watchlist <span id="watch-count">0</span></a><a href="budget.html">Budget</a><a href="taux.html">Taux de tirage</a><a href="guide.html">Le guide</a></nav><button class="avatar" aria-label="Profil">N</button></header>
@@ -57,11 +58,11 @@
             <label><input id="sealed-notify" type="checkbox" /> Notification du navigateur si autorisée</label>
             <button type="submit" id="sealed-alert-add" disabled>Créer l’alerte</button>
           </form>
-          <a id="sealed-buy" target="_blank" rel="noopener noreferrer" hidden>Voir les offres ↗</a>
+          <button id="sealed-cards-jump" type="button" hidden>Voir les cartes du paquet ↓</button><a id="sealed-buy" target="_blank" rel="noopener noreferrer" hidden>Voir les offres ↗</a>
         </aside>
       </div>
-      <div class="sealed-panel"><h3>Mes alertes</h3><p>Les alertes sont vérifiées lorsque le site est ouvert et actualisé. Si un seuil est franchi, tu peux préparer un e-mail à envoyer depuis ta messagerie.</p><div id="sealed-alerts" aria-live="polite"></div></div>
-      <p class="sealed-source">Prix d’origine en dollars US, conversion indicative en euros <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV / TCGplayer ↗</a>. La couverture des produits varie. Les courbes utilisent les relevés datés publiés avec le catalogue.</p>
+      <div class="sealed-panel" id="sealed-related" hidden><h3 id="sealed-related-title">Cartes du paquet</h3><p id="sealed-related-note"></p><label>Nombre de boosters <input id="related-packs" type="number" min="1" max="1000" value="1"></label><div id="sealed-related-grid" class="release-card-grid"></div><button id="sealed-related-more" type="button" hidden>Afficher plus</button></div><div class="sealed-panel"><h3>Mes alertes</h3><p>Les alertes sont vérifiées lorsque le site est ouvert et actualisé. Si un seuil est franchi, tu peux préparer un e-mail à envoyer depuis ta messagerie.</p><div id="sealed-alerts" aria-live="polite"></div></div>
+      <p class="sealed-source">Prix d’origine en dollars US, conversion indicative dans la devise choisie <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV / TCGplayer ↗</a>. La couverture des produits varie. Les courbes utilisent les relevés datés publiés avec le catalogue.</p>
     </section>
     <section class="collection-panel">
       <p class="eyebrow">MES CARTES POSSÉDÉES</p>
@@ -98,11 +99,15 @@
   <script src="odds.js"></script>
   <script src="card-cache.js"></script>
   <script src="card-history.js"></script>
-  <script src="app.js"></script>
   <script src="fx-data.js"></script>
+  <script src="release-data.js"></script>
+  <script src="currency.js"></script>
+  <script src="discovery.js"></script>
+  <script src="app.js"></script>
   <script src="fx.js"></script>
   <script src="sealed-data.js"></script>
   <script src="sealed.js"></script>
+  <script src="notifications.js"></script>
   <script src="partners.js"></script>
   <script src="partners-view.js"></script>
   <script src="collection.js"></script>
@@ -110,5 +115,7 @@
   <script src="pages.js"></script>
   <script src="card-pages.js"></script>
   <script src="history-view.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="account.js"></script>
 </body>
 </html>

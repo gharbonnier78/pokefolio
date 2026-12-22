@@ -11,7 +11,7 @@
   const chart=document.createElement('div');
   panel.append(title,note,chart,link);
   dialog.querySelector('.dialog-info').append(panel);
-  const format=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
+  const format=n=>window.PokeDisplay?.format(n)??new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
   function display(){
     const url=window.POKE_CARD_PAGES?.[focusedCard?.id];
     link.hidden=!url;
@@ -19,7 +19,7 @@
     const points=(history[focusedCard?.id]||[]).filter(p=>Number.isFinite(p.price)&&p.price>0)
       .sort((a,b)=>a.date.localeCompare(b.date));
     chart.replaceChildren();
-    note.textContent=points.length+' relevé(s) Cardmarket en euros. Prix tendance observés, sans détail des ventes.';
+    note.textContent=points.length+' relevé(s) Cardmarket, affichage dans la devise choisie. Prix tendance observés, sans détail des ventes.';
     if(points.length<2){
       chart.textContent=points.length?'Premier relevé · '+points[0].date+' · '+format(points[0].price)+'. La courbe apparaîtra après un autre relevé.':'Aucun relevé enregistré pour cette carte.';
       return;
