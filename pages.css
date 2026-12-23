@@ -88,3 +88,10 @@ body[data-page="sealed"] main > .release-browser { order:2; }
 body[data-page="sealed"] main > .collection-panel { order:3; display:block; margin:32px auto; width:100%; max-width:1100px; padding:24px; background:#18221b; border:1px solid #35443a; border-radius:18px; }
 body[data-page="sealed"] main > .backup-panel { order:4; display:block; margin:24px auto; width:100%; max-width:1100px; padding:24px; border:1px solid #35443a; border-radius:18px; background:#18221b; }
 body[data-page="sealed"] main > .hit-rates { order:5; display:block; }
+
+.push-panel { margin:20px 0; padding:18px; border:1px solid #35443a; border-radius:12px; background:#18221b; }
+.push-panel h3 { margin:0 0 8px; } .push-panel p { margin:0 0 12px; font-size:12px; line-height:1.6; color:#a7b5aa; }
+.push-panel code { display:block; padding:10px; margin-bottom:12px; border-radius:6px; background:#111712; color:var(--lime); word-break:break-all; }
+.push-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.push-row button { padding:8px 12px; border:0; border-radius:6px; background:#2b392d; color:var(--lime); font:700 12px var(--sans); cursor:pointer; }
+.push-row a { color:var(--lime); font-size:12px; }

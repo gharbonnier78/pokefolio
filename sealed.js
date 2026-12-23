@@ -9,7 +9,7 @@
   let selected = null, limit = 24;
   const usd = n => window.PokeDisplay ? window.PokeDisplay.format(n,'USD') : window.pokeMoneyUSD ? window.pokeMoneyUSD(n) : new Intl.NumberFormat('fr-FR', {style:'currency', currency:'USD'}).format(n);
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(alerts)); window.dispatchEvent(new Event('poke-alerts-changed')); } catch {} };
+  const save = () => { try { const topic = window.pokeNtfyTopic ? window.pokeNtfyTopic() : null; if (topic) alerts.forEach(a => { a.topic = topic; }); localStorage.setItem(storageKey, JSON.stringify(alerts)); window.dispatchEvent(new Event('poke-alerts-changed')); } catch {} };
   const price = p => typeof p?.price === 'number' && p.price > 0 ? p.price : null;
   const history = p => (p.history || []).filter(x => Number.isFinite(x.price) && x.price > 0).sort((a,b) => a.date.localeCompare(b.date));
   const average = p => { const h = history(p).filter(x=>x.date!==catalog.updated); return h.length ? h.reduce((s,x) => s+x.price,0)/h.length : null; };
