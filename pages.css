@@ -96,3 +96,7 @@ body[data-page="sealed"] main > .hit-rates { order:5; display:block; }
 .push-row button { padding:8px 12px; border:0; border-radius:6px; background:#2b392d; color:var(--lime); font:700 12px var(--sans); cursor:pointer; }
 .push-row a { color:var(--lime); font-size:12px; }
 .push-row a.push-main { padding:8px 12px; border-radius:6px; background:var(--lime); color:#111712; font-weight:700; text-decoration:none; }
+
+.support-bar { display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; margin:40px auto 0; padding:16px 5%; max-width:1100px; border:1px solid #35443a; border-radius:12px; background:#18221b; }
+.support-bar p { margin:0; font-size:13px; color:#a7b5aa; }
+.support-bar a { padding:9px 16px; border-radius:20px; background:var(--lime); color:#111712; font:700 12px var(--sans); text-decoration:none; }
