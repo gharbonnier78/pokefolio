@@ -95,3 +95,4 @@ body[data-page="sealed"] main > .hit-rates { order:5; display:block; }
 .push-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .push-row button { padding:8px 12px; border:0; border-radius:6px; background:#2b392d; color:var(--lime); font:700 12px var(--sans); cursor:pointer; }
 .push-row a { color:var(--lime); font-size:12px; }
+.push-row a.push-main { padding:8px 12px; border-radius:6px; background:var(--lime); color:#111712; font-weight:700; text-decoration:none; }

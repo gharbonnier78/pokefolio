@@ -20,7 +20,7 @@
   const title = document.createElement('h3');
   title.textContent = 'Notifications sur tous tes appareils';
   const help = document.createElement('p');
-  help.textContent = 'Un service vérifie tes alertes toutes les 6 heures, même site fermé. Pour être prévenu sur téléphone ou ordinateur : installe l’application gratuite ntfy (ou ouvre le lien ci-dessous) et abonne-toi à ce sujet privé. Ne le partage pas. Connecte-toi à ton compte pour que tes alertes soient enregistrées.';
+  help.textContent = 'Un service vérifie tes alertes toutes les 6 heures, même site fermé. Pour être prévenu, chaque personne doit s’abonner une fois : installe l’application gratuite ntfy (sans compte), puis clique sur « S’abonner », ou colle ce sujet dans l’app. Sur ordinateur, ouvre ntfy.sh/app. Ne partage pas ce sujet. Connecte-toi à ton compte pour que tes alertes soient enregistrées.';
   const code = document.createElement('code');
   code.textContent = topic;
   const open = document.createElement('a');
@@ -37,7 +37,13 @@
       test.textContent = r.ok ? 'Test envoyé ✓' : 'Échec du test';
     } catch { test.textContent = 'Échec du test'; }
   });
-  const row = document.createElement('div'); row.className = 'push-row'; row.append(copy, test, open);
+  const sub = document.createElement('a');
+  sub.href = 'ntfy://ntfy.sh/' + topic; sub.className = 'push-main'; sub.textContent = 'S’abonner dans l’app ntfy';
+  const install = document.createElement('a');
+  install.href = 'https://docs.ntfy.sh/subscribe/phone/'; install.target = '_blank'; install.rel = 'noopener'; install.textContent = 'Installer ntfy (gratuit) ↗';
+  const web = document.createElement('a');
+  web.href = 'https://ntfy.sh/app'; web.target = '_blank'; web.rel = 'noopener'; web.textContent = 'Ou sur ordinateur : ntfy.sh/app ↗';
+  const row = document.createElement('div'); row.className = 'push-row'; row.append(sub, install, web, copy, test, open);
   panel.append(title, help, code, row);
   form.after(panel);
 })();
